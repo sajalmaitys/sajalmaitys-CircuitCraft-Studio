@@ -1,26 +1,158 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #F4F4F6;
+    --foreground: #111214;
+    
+    /* CircuitCraft Wire-First Design Tokens */
+    --phase-r: #D62A1E;
+    --phase-y: #F2B705;
+    --phase-b: #2457D6;
+    --phase-n: #111214;
+    --phase-e: #2E9E4F;
+    --safety-orange: #F2471C;
+    --safety-orange-hover: #E03C12;
+    --ink: #111214;
+    --paper: #FFFFFF;
+    --paper-muted: #F4F4F6;
+    --border-subtle: #E4E4E7;
+
+    --font-archivo: 'Archivo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-jetbrains-mono: 'JetBrains Mono', monospace;
   }
 }
 
+.font-display {
+  font-family: var(--font-archivo);
+  letter-spacing: -0.04em;
+  font-weight: 800;
+}
+
+.font-code, .font-mono {
+  font-family: var(--font-jetbrains-mono);
+  font-feature-settings: 'tnum' on, 'zero' on;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #A1A1AA #F4F4F6;
+}
+
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-archivo), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+}
+
+/* Technical Drafting Grid Patterns */
+.bg-technical-grid {
+  background-image: 
+    linear-gradient(to right, rgba(17, 18, 20, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 18, 20, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.bg-technical-grid-large {
+  background-image: 
+    linear-gradient(to right, rgba(17, 18, 20, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 18, 20, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.bg-technical-grid-dark {
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F4F4F6;
+}
+::-webkit-scrollbar-thumb {
+  background: #D4D4D8;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A1A1AA;
+}
+
+/* Wire current animation */
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+.animate-wire-current {
+  stroke-dasharray: 6 6;
+  animation: dashFlow 0.8s linear infinite;
+}
+
+.animate-wire-reverse {
+  stroke-dasharray: 6 6;
+  animation: dashFlow 0.8s linear infinite reverse;
+}
+
+/* Glow pulse for active electrical components */
+@keyframes electricalPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px rgba(242, 71, 28, 0.5));
+  }
+  50% {
+    filter: drop-shadow(0 0 16px rgba(242, 71, 28, 0.9));
+  }
+}
+
+.glow-active {
+  animation: electricalPulse 2s ease-in-out infinite;
+}
+
+@keyframes ledGlowRed {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px rgba(214, 42, 30, 0.8));
+  }
+  50% {
+    filter: drop-shadow(0 0 16px rgba(214, 42, 30, 1));
+  }
+}
+
+.led-glow-red {
+  animation: ledGlowRed 1.5s ease-in-out infinite;
+}
+
+@keyframes ledGlowGreen {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px rgba(46, 158, 79, 0.8));
+  }
+  50% {
+    filter: drop-shadow(0 0 16px rgba(46, 158, 79, 1));
+  }
+}
+
+.led-glow-green {
+  animation: ledGlowGreen 1.5s ease-in-out infinite;
+}
+
+@keyframes motorRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.motor-spinning {
+  transform-origin: center;
+  animation: motorRotate 0.6s linear infinite;
 }
